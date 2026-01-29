@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-AI | Trust Infrastructure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-base: #0f0f0f;
+            --bg-surface: #171717;
+            --border-muted: #262626;
+            --text-main: #e5e5e5;
+            --text-muted: #a3a3a3;
+            --accent: #d4d4d8;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Subtle Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.5s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Minimal Navigation */
+        .nav-minimal {
+            background: rgba(15, 15, 15, 0.9);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-muted);
+        }
+
+        /* Claude-esque Card Style */
+        .feature-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-muted);
+            transition: border-color 0.2s ease;
+        }
+        .feature-card:hover {
+            border-color: #404040;
+        }
+
+        /* Gauge Styling - Minimalist */
+        #gauge-circle {
+            transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--bg-base); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+
+        /* Button Refinement */
+        .btn-primary {
+            background-color: #f5f5f5;
+            color: #000;
+            transition: background 0.2s ease;
+        }
+        .btn-primary:hover {
+            background-color: #ffffff;
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border-muted);
+            color: var(--text-main);
+            transition: background 0.2s ease;
+        }
+        .btn-secondary:hover {
+            background-color: var(--bg-surface);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 nav-minimal">
+        <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-lg font-semibold tracking-tight">Real-AI</span>
+                <span class="text-[10px] mono text-neutral-600 px-1.5 py-0.5 border border-neutral-800 rounded">v0.1</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-[12px] font-medium text-neutral-400">
+                <a href="#problem" class="hover:text-neutral-100 transition-colors">The Problem</a>
+                <a href="#solution" class="hover:text-neutral-100 transition-colors">Trust Layer</a>
+                <a href="#tech" class="hover:text-neutral-100 transition-colors">Architecture</a>
+                <a href="#analytics" class="hover:text-neutral-100 transition-colors">Benchmarks</a>
+            </div>
+            <div>
+                <a href="#solution" class="text-[12px] font-medium border border-neutral-700 px-4 py-1.5 rounded hover:bg-neutral-800 transition-all">Documentation</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="min-h-[85vh] flex flex-col items-center justify-center text-center px-6 pt-14">
+        <div class="reveal">
+            <h1 class="text-4xl md:text-6xl font-medium tracking-tight text-neutral-100 mb-6">
+                Trust infrastructure for <br class="hidden md:block"> large language models.
+            </h1>
+            <p class="text-lg text-neutral-500 max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+                A deterministic audit layer that detects hallucinations, 
+                measures model justification, and prevents context degradation.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#solution" class="btn-primary px-7 py-2.5 rounded text-sm font-medium">
+                    Analyze the stack
+                </a>
+                <a href="#tech" class="btn-secondary px-7 py-2.5 rounded text-sm font-medium">
+                    Technical details
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section id="problem" class="py-24 border-t border-neutral-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="reveal mb-16">
+                <h2 class="text-2xl font-medium text-neutral-200">Invisible Hallucinations</h2>
+                <p class="text-sm text-neutral-500 mt-2">LLMs fail silently. We make those failures explicit.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="feature-card p-6 rounded-lg reveal">
+                    <div class="text-neutral-600 mb-4"><i class="fa-solid fa-circle-exclamation"></i></div>
+                    <h3 class="text-sm font-semibold mb-2">Failure Frequency</h3>
+                    <p class="text-neutral-500 text-[13px]">
+                        LLMs hallucinate in 3–15% of evaluated responses, often with absolute verbal confidence.
+                    </p>
+                </div>
+                <div class="feature-card p-6 rounded-lg reveal" style="transition-delay: 0.1s;">
+                    <div class="text-neutral-600 mb-4"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3 class="text-sm font-semibold mb-2">Context Rot</h3>
+                    <p class="text-neutral-500 text-[13px]">
+                        Accuracy drops by ~40% as history accumulates. Long-context windows introduce noise.
+                    </p>
+                </div>
+                <div class="feature-card p-6 rounded-lg reveal" style="transition-delay: 0.2s;">
+                    <div class="text-neutral-600 mb-4"><i class="fa-solid fa-shield-virus"></i></div>
+                    <h3 class="text-sm font-semibold mb-2">Enterprise Risk</h3>
+                    <p class="text-neutral-500 text-[13px]">
+                        Undetected errors in legal or technical domains lead to immediate trust erosion and churn.
+                    </p>
+                </div>
+                <div class="feature-card p-6 rounded-lg reveal" style="transition-delay: 0.3s;">
+                    <div class="text-neutral-600 mb-4"><i class="fa-solid fa-fingerprint"></i></div>
+                    <h3 class="text-sm font-semibold mb-2">Calibration Gap</h3>
+                    <p class="text-neutral-500 text-[13px]">
+                        Models are poorly calibrated, showing high confidence even when internal probability is low.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION -->
+    <section id="solution" class="py-24 bg-neutral-900/20">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal">
+                    <h2 class="text-2xl font-medium mb-6">A Deterministic Trust Stack</h2>
+                    <p class="text-neutral-500 mb-10 text-sm leading-relaxed">
+                        Real-AI acts as a neutral observer. Every generated answer is decomposed into verifiable claims and cross-referenced through parallel auditing agents.
+                    </p>
+                    
+                    <div class="space-y-3">
+                        <div class="flex gap-4 p-4 border border-neutral-800 rounded bg-neutral-900/30">
+                            <div class="text-[10px] mono text-neutral-600 mt-0.5">01</div>
+                            <div>
+                                <h4 class="text-sm font-semibold mb-1">Claim Extraction</h4>
+                                <p class="text-[12px] text-neutral-500">Isolating atomic statements for individual verification.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 p-4 border border-neutral-800 rounded bg-neutral-900/30">
+                            <div class="text-[10px] mono text-neutral-600 mt-0.5">02</div>
+                            <div>
+                                <h4 class="text-sm font-semibold mb-1">Multi-Model Probing</h4>
+                                <p class="text-[12px] text-neutral-500">Cross-checking facts using independent Mistral and Llama kernels.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 p-4 border border-neutral-800 rounded bg-neutral-900/30">
+                            <div class="text-[10px] mono text-neutral-600 mt-0.5">03</div>
+                            <div>
+                                <h4 class="text-sm font-semibold mb-1">Memory Grounding</h4>
+                                <p class="text-[12px] text-neutral-500">Vector-based retrieval from human-approved knowledge bases.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Minimalist Gauge -->
+                <div class="reveal flex flex-col items-center">
+                    <div class="relative w-56 h-56 flex items-center justify-center">
+                        <svg class="w-full h-full transform -rotate-90">
+                            <circle cx="112" cy="112" r="95" stroke="#1f1f1f" stroke-width="6" fill="transparent" />
+                            <circle id="gauge-circle" cx="112" cy="112" r="95" stroke="#404040" stroke-width="6" fill="transparent" stroke-dasharray="600" stroke-dashoffset="600" stroke-linecap="round" />
+                        </svg>
+                        <div class="absolute text-center">
+                            <span id="gauge-value" class="text-4xl font-light text-neutral-100">0.00</span>
+                            <div class="text-[10px] text-neutral-600 font-medium uppercase tracking-[0.2em] mt-1">Trust Score</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12 w-full max-w-sm border border-neutral-800 p-6 rounded bg-neutral-900/20">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="mono text-[10px] text-neutral-600 uppercase">Analysis Results</span>
+                            <span class="text-[10px] text-neutral-400 font-medium">DETERMINISTIC</span>
+                        </div>
+                        <div class="space-y-2.5 text-[11px] mono">
+                            <div class="flex justify-between">
+                                <span class="text-neutral-500">Base Context</span>
+                                <span class="text-neutral-400">+0.50</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-neutral-500">Memory Conflict</span>
+                                <span class="text-neutral-600">-0.20</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-neutral-500">Ambiguity Penalty</span>
+                                <span class="text-neutral-600">-0.08</span>
+                            </div>
+                            <div class="pt-3 mt-3 border-t border-neutral-800 flex justify-between font-semibold">
+                                <span class="text-neutral-400">FINAL SCORE</span>
+                                <span class="text-neutral-200">0.22</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section id="tech" class="py-24 border-t border-neutral-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-lg font-medium mb-12 text-neutral-400 uppercase tracking-widest">Architecture</h2>
+            
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="reveal">
+                    <h3 class="text-sm font-semibold text-neutral-200 mb-4">FastAPI Core</h3>
+                    <p class="text-neutral-500 text-[13px] leading-relaxed">
+                        High-performance orchestration layer. Synchronizes parallel model audits and manages claim extraction pipelines.
+                    </p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.1s;">
+                    <h3 class="text-sm font-semibold text-neutral-200 mb-4">Audit Kernels</h3>
+                    <p class="text-neutral-500 text-[13px] leading-relaxed">
+                        Parallel inference using independent providers (Cloudflare, Together) to prevent circular reasoning within the primary model.
+                    </p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <h3 class="text-sm font-semibold text-neutral-200 mb-4">Memory Index</h3>
+                    <p class="text-neutral-500 text-[13px] leading-relaxed">
+                        FAISS vector index paired with PostgreSQL. Separates long-term storage from short-term context.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section id="analytics" class="py-24 border-t border-neutral-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="reveal flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+                <div>
+                    <h2 class="text-2xl font-medium">Model Reliability</h2>
+                    <p class="text-neutral-500 text-xs mt-2 uppercase tracking-widest">Benchmarked Pass Rates</p>
+                </div>
+            </div>
+
+            <div class="reveal overflow-hidden rounded border border-neutral-800 bg-neutral-900/10">
+                <table class="w-full text-left text-[12px]">
+                    <thead>
+                        <tr class="border-b border-neutral-800 bg-neutral-900/40 text-neutral-500 uppercase font-medium">
+                            <th class="p-4">Engine</th>
+                            <th class="p-4">Technical</th>
+                            <th class="p-4">Legal</th>
+                            <th class="p-4">Reasoning</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-neutral-400">
+                        <tr class="border-b border-neutral-900">
+                            <td class="p-4 font-medium text-neutral-200">Gemini-3-Flash</td>
+                            <td class="p-4 mono">0.94</td>
+                            <td class="p-4 mono">0.72</td>
+                            <td class="p-4 mono">0.89</td>
+                        </tr>
+                        <tr class="border-b border-neutral-900">
+                            <td class="p-4 font-medium text-neutral-200">Llama-3.1-8B</td>
+                            <td class="p-4 mono">0.82</td>
+                            <td class="p-4 mono">0.45</td>
+                            <td class="p-4 mono">0.91</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-medium text-neutral-200">Mistral-v0.3</td>
+                            <td class="p-4 mono">0.76</td>
+                            <td class="p-4 mono">0.68</td>
+                            <td class="p-4 mono">0.81</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-20 border-t border-neutral-900">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <div class="text-neutral-200 font-semibold mb-2">Real-AI</div>
+                <div class="text-[11px] text-neutral-600 uppercase tracking-widest mono">RUAS-SSS // Operational</div>
+            </div>
+            <div class="flex gap-6 text-neutral-600">
+                <a href="#" class="hover:text-neutral-300 transition-colors"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="hover:text-neutral-300 transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+            <div class="text-[11px] text-neutral-600 font-light">
+                &copy; 2026 // Distributed Hallucination Auditing
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Gauge Logic
+        function updateGauge(value) {
+            const circle = document.getElementById('gauge-circle');
+            const display = document.getElementById('gauge-value');
+            const offset = 600 - (600 * value);
+            circle.style.strokeDashoffset = offset;
+            display.innerText = value.toFixed(2);
+        }
+
+        const gaugeSection = document.getElementById('solution');
+        const gaugeObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) setTimeout(() => updateGauge(0.72), 300);
+        });
+        gaugeObserver.observe(gaugeSection);
+    </script>
+</body>
+</html>
